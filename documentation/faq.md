@@ -13,7 +13,7 @@ or "How do I enable plugin *foo*?", please go to the appropriate place, for exam
 **It doesn't work. Where can I find diagnostic output?**
 
 In order to get any output at all, you need to load a *log plugin*. The two main log plugins are the
-[LogFile](/wiki/index.php/Plugin:LogFile) and [SysLog](/wiki/index.php/Plugin:SysLog) plugins. We recommend that loading
+[LogFile](https://github.com/collectd/collectd/wiki/Plugin-LogFile) and [SysLog](https://github.com/collectd/collectd/wiki/Plugin-SysLog) plugins. We recommend that loading
 one of those plugins is the *first* thing you do in your config file, i.e. put the `LoadPlugin` line at the very top.
 If no *log plugin* is loaded, <span class="collectd">collectd</span> will write to `STDERR`. After the daemon has forked
 to the background, you won't be able to see this output anymore, though.
@@ -59,7 +59,7 @@ The version numbers consist of three numbers: The **major-** and **minor-**numbe
     RRD files or config-options have been changed or, in general, that the user has to do something in addition to
     install the new version. This is not nice and avoided when possible, but sometimes necessary to prevent old
     mistakes to become ancient mistakes. We try to provide migration scripts, though, to make a switch as easy as
-    possible. See the [V4 to v5 migration guide](/wiki/index.php/V4_to_v5_migration_guide) for details.
+    possible. See the [V4 to v5 migration guide](https://github.com/collectd/collectd/wiki/V4-to-v5-migration-guide) for details.
 *   Versions with differing **minor-numbers** are backwards compatible, i.e. you can replace the lower version with
     the higher one and everything should still work. This means that features are added, but not removed or changed
     and that the default behavior does not change.
@@ -119,9 +119,9 @@ libraries](http://users.actcom.co.il/~choo/lupg/tutorials/libraries/unix-c-libra
 Most distributions (e. g. Debian and SuSE GNU/Linux) do not compile static libraries with the "-fPIC" option. Thus
 they cannot be linked with shared objects compiled with "-fPIC". Some architectures (among them i386) do not seem to
 care about that and handle it in some (probably magic) way. However, other architectures (mostly 64bit like amd64 or
-hppa) cannot handle that and thus the compiler aborts with the error message mentioned above.  
+hppa) cannot handle that and thus the compiler aborts with the error message mentioned above.
 To fix this issue, you need a version of the static library compiled with "-fPIC" (or a shared library). Ask your
-distributor to provide a suitable version of the library or compile it yourself.  
+distributor to provide a suitable version of the library or compile it yourself.
 For more detailed information please refer to:
 
   - [the gentoo documentation](http://www.gentoo.org/proj/en/base/amd64/howtos/index.xml?part=1&chap=3),
@@ -130,12 +130,12 @@ For more detailed information please refer to:
   - [Debian Bug \#430933](http://bugs.debian.org/430933)
 
 ## Solaris 32bit support {#faq:solaris_32bit}
-    
+
 **Solaris support is broken! The build aborts! Help!**
-    
+
 Versions **4.4.5** and **4.5.2** include fixes in the build system so the problems described below should be handled
-much more gracefully now.  
-There are two known issues with Solaris, but both can be fixed relatively easy:  
+much more gracefully now.
+There are two known issues with Solaris, but both can be fixed relatively easy:
 If you build a 32bit binary, the configure script will (try to) enable LFS. This will result in an error which looks
 somehow like this:
 
@@ -146,16 +146,16 @@ config.h:832:1: error: "_FILE_OFFSET_BITS" redefined
 Also, the `swap`-plugin has some problems of it's own with this:
 
 ```
-swap.c:197: warning: implicit declaration of function 'swapctl'  
+swap.c:197: warning: implicit declaration of function 'swapctl'
 swap.c:197: error: 'SC_AINFO' undeclared (first use in this function)
 ```
 
 The problem is that Solaris' swap interface is not available to 32bit applications. The solution is to **build a
 64bit binary**\! If you build a 64bit binary, LFS is not needed and the swap plugin works as intended. To do this,
-pass the `-m64` flag to the compiler (assuming you're using the Sun C compiler).  
+pass the `-m64` flag to the compiler (assuming you're using the Sun C compiler).
 Another problem is that by default Sun defines a version of `getgrnam_r` that isn't POSIX-compatible. To enable
 POSIX-compatibility pass the `_POSIX_PTHREAD_SEMANTICS` define to the compiler. This define is set automatically in
-versions 4.4.5, 4.5.2 and later.  
+versions 4.4.5, 4.5.2 and later.
 Putting all together you need to pass the following flags to the `configure`-script:
 
 ```shell
@@ -180,22 +180,22 @@ Thanks to *Christophe Kalt* for sharing his insights :)
 
 The **short answer** is: We do this in order to be able to provide strict backwards compatibility. Writing all the
 details to a single file is not possible; for the *CPU plugin*, set the `ReportByState` and `ReportByCpu` options to
-`false` for an aggregated output.  
+`false` for an aggregated output.
 
 The **long answer** and explanation of the short answer is: <span class="collectd">collectd</span> runs on a variety
 of operating systems. Each operating system has it's own method for accounting CPU states, memory consumption, swap
 usage, and so on. If all these data sources where in one data set, every new supported operating system or any
 addition to an already supported operating system would mean that we need to modify the data set. This cannot be
-done without breaking backwards compatibility.  
+done without breaking backwards compatibility.
 
 To give you a few examples: Sometime in mid-`2.6` the Linux kernel added some Xen-patches which provided a new CPU
 state: "steal time". When adding support for BSD systems we had to add "wired" memory. NFSv4 added some new
-procedures that NFSv3 didn't have, etc pp.  
+procedures that NFSv3 didn't have, etc pp.
 
 Changing the layout of the data is not just a matter of changing the `types.db` file. That file describes the layout
 of the data submitted by plugins. The plugins don't need it - they know what data they submit. It's needed by the
 daemon and writing plugin to know how to store the data. If you mess with the file without knowing what you do, you
-will most likely end up with the data not being collected at all anymore.  
+will most likely end up with the data not being collected at all anymore.
 
 Going forward, we intend to push the “one data source per file” rule even more and, eventually, make it the only
 supported mode of operation. If you are writing extensions for *collectd*, it would be best to bear this in mind.
@@ -205,11 +205,11 @@ supported mode of operation. If you are writing extensions for *collectd*, it wo
 Why doesn't `collection.cgi` draw *foo* graphs correctly?
 
 That script is meant as a starting point for own developments, not as a ready to use web frontend for RRD files written
-by <span class="collectd">collectd</span>.  
+by <span class="collectd">collectd</span>.
 
 It is just an example, because it's not really usable as it is. And it's not really useable, because we are UNIX
 developers and don't enjoy doing web stuff much. Working on the daemon is just so much more fun.. ;) So in the best of
-free / open source traditions: Patches welcome\!  
+free / open source traditions: Patches welcome\!
 
 There are alternatives, though. We've heard from various people using [Cacti](http://www.cacti.net/) to render the
 graphs. Sergiusz Pawlowicz of the [BBC](http://www.bbc.co.uk/) has written
@@ -221,14 +221,14 @@ of course there's [drraw](http://web.taranis.org/drraw/).
 Why don't the CPU states sum up to 100%?
 
 By default, the [CPU plugin](/plugins/cpu.shtml) does not collect the CPU usage in percent, but in *"jiffies"*. If you
-prefer a *percentage*, set the `ValuesPercentage` option to `true`.  
+prefer a *percentage*, set the `ValuesPercentage` option to `true`.
 
 A *jiffy* is the time-unit which the scheduler in the operating systems uses to manage run times of applications.
 Under Linux, the default configuration is to have 100 jiffies per second, which leads many users to believe they're
 getting a percentage. You can, however, configure your kernel at compile time to use 250 or 1000 jiffies per second,
 usually resulting in a more responsive system but IO-throughput is decreased. Especially on busy systems, virtual
 systems and systems with a *"tickless kernel"* there may not always be the exact number of intended jiffies in one
-second, resulting in the variance you've notice in the graphs.  
+second, resulting in the variance you've notice in the graphs.
 
 That you see this issue in <span class="collectd">collectd</span> but not in other similar tools is, in many cases,
 due to the fact that <span class="collectd">collectd</span> collects data so frequently. Over the timespan of, say,
@@ -239,7 +239,7 @@ five minutes these variations even out, but the alleged percentages are, in fact
 Is network traffic encrypted or signed?
 
 Yes, starting with *version 4.7.0* you can either sign the traffic using a *Hashed Message Authentication Code*
-(HMAC) or encrypt the traffic. Please refer to the [Network plugin wiki page](/wiki/index.php/Plugin:Network) for
+(HMAC) or encrypt the traffic. Please refer to the [Network plugin wiki page](https://github.com/collectd/collectd/wiki/Plugin-Network) for
 details.
 
 ## Value too old {#faq:value_too_old}
@@ -257,19 +257,19 @@ When adding a new value to the internal cache, the timestamp on that value is ch
 last value with the same name that was added to the cache. The error message informs you, that the value already in
 the cache was newer or as new as the value that should have been added. In the example above, a value for
 *device.domain.tld/snmp/frequency-output* should be added, but the current timestamp *(1241611385)* is the same as
-the timestamp already present in the cache, i.e. a duplicate.  
-  
+the timestamp already present in the cache, i.e. a duplicate.
+
 The most common source of this is that somehow two values with the same *identifier* (name) are reported. One
 frequent reason for this is that two hosts report data using the same host name and send it to a central server. If
 the “last cache update time” increases with each message, this is very likely that case. You can use
 [Wireshark](http://www.wireshark.org/) (1.4 or later) to analyze and filter the
 <span class="collectd">collectd</span> network traffic and find out from which IP addresses the duplicate values
 originate. The second most common reason is a misconfiguration of *generic plugins*, such as the [SNMP
-plugin](/wiki/index.php/Plugin:SNMP).  
-  
+plugin](https://github.com/collectd/collectd/wiki/Plugin-SNMP).
+
 A similar variant of the above problem is that the daemon is running *twice* on the same host. You can use the `ps`
-command to check if this is the case.  
-  
+command to check if this is the case.
+
 These errors may also be caused by a plugin being loaded twice. You can check if each plugin is loaded only once by
 checking the `LoadPlugin` lines:
 

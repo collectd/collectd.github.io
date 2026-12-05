@@ -19,7 +19,7 @@ of your private server and are fed up with some homegrown solution you're at the
 right place, too&nbsp;;).
 
 A graph can say more than a thousand words, so here's a graph showing the [CPU
-utilization](/wiki/index.php/Plugin:CPU) of a system over the last
+utilization](https://github.com/collectd/collectd/wiki/Plugin-CPU) of a system over the last
 60&nbsp;minutes:
 
 ![Graph of CPU utilization](images/graph-cpu.png)
@@ -36,7 +36,7 @@ routers.
 
 At the same time it includes optimizations and features to handle hundreds of
 thousands of metrics. The daemon comes with [over
-100&nbsp;plugins](/wiki/index.php/Table_of_Plugins) which range from standard
+100&nbsp;plugins](https://github.com/collectd/collectd/wiki/Table-of-Plugins) which range from standard
 cases to very specialized and advanced topics. It provides powerful networking
 features and is extensible in numerous ways. Last but not least: collectd is
 actively developed and supported and well documented. A more complete [list of
@@ -50,9 +50,9 @@ there are limits to what it does:
 *   It does not generate graphs. It can write to [RRD
     files](http://oss.oetiker.ch/rrdtool/), but it cannot generate graphs from
     these files. There's a tiny [sample
-    script](/wiki/index.php/First_steps#Creating_graphs) included in `contrib/`,
+    script](https://github.com/collectd/collectd/wiki/First-steps#Creating_graphs) included in `contrib/`,
     though.
-    
+
     You can take a look at
     [kcollectd](http://www.forwiss.uni-passau.de/~berberic/Linux/kcollectd.html),
     an X&nbsp;frontend, and [ddraw](http://web.taranis.org/drraw/), a very
@@ -61,7 +61,7 @@ there are limits to what it does:
 
 *   Monitoring functionality has been added in version&nbsp;4.3, but is so far
     limited to simple threshold checking. The document
-    [Notifications and thresholds](/wiki/index.php/Notifications_and_thresholds)
+    [Notifications and thresholds](https://github.com/collectd/collectd/wiki/Notifications-and-thresholds)
     describes collectd's monitoring concept and has some details on the
     limitations, too. Also, there's a plugin for [Nagios](http://nagios.org/),
     so it can use the metrics provided by collectd.

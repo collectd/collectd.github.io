@@ -5,7 +5,7 @@ title: Documentation
 **collectd's** documentation consists primarily of the manpages that come with the daemon, accompanied with some special
 documents on certain aspects. A more generic source of information is the file
 [`README`](https://github.com/collectd/collectd/blob/main/README.md) that's included in the source tarball. Also, some
-more specialized documentation, including a [getting started guide](/wiki/index.php/First_steps), can be found below.
+more specialized documentation, including a [getting started guide](https://github.com/collectd/collectd/wiki/First-steps), can be found below.
 
 ## Manual pages {#manual_pages}
 
@@ -33,7 +33,7 @@ In order to make it easier to contribute documentation, we have moved some of th
 wiki. You can switch to the wiki (and back to the homepage) using the buttons in the upper right corner of
 the site. Or follow this link:
 
-*   [collectd Wiki](https://collectd.org/wiki/)
+*   [collectd Wiki](https://github.com/collectd/collectd/wiki)
 
 ## Frequently Asked Questions
 
@@ -43,12 +43,12 @@ Answers to frequent questions are available on our [FAQ page](faq.html).
 
 The following documentation describes some special aspects of the daemon.
 
-*   [First steps with collectd](/wiki/index.php/First_steps)
-*   [Networking introduction](/wiki/index.php/Networking_introduction)
-*   [Inside the RRDtool plugin](/wiki/index.php/Inside_the_RRDtool_plugin)
-*   [Notifications and thresholds](/wiki/index.php/Notifications_and_thresholds)
-*   [Introduction to <em>chains</em>](/wiki/index.php/Chains), <span class="collectd">collectd</span>'s filtering mechanism.
-*   [collectd v3 to v4 migration guide](/wiki/index.php/V3_to_v4_migration_guide)
+*   [First steps with collectd](https://github.com/collectd/collectd/wiki/First-steps)
+*   [Networking introduction](https://github.com/collectd/collectd/wiki/Networking-introduction)
+*   [Inside the RRDtool plugin](https://github.com/collectd/collectd/wiki/Inside-the-RRDtool-plugin)
+*   [Notifications and thresholds](https://github.com/collectd/collectd/wiki/Notifications-and-thresholds)
+*   [Introduction to <em>chains</em>](https://github.com/collectd/collectd/wiki/Chains), <span class="collectd">collectd</span>'s filtering mechanism.
+*   [collectd v3 to v4 migration guide](https://github.com/collectd/collectd/wiki/V3-to-v4-migration-guide)
 *   [General development information and documentation](dev-info.shtml)
 *   [How to Report Bugs Effectively](http://www.chiark.greenend.org.uk/~sgtatham/bugs.html)
 
@@ -63,7 +63,7 @@ to specific parts of our documentation here.
     A list of all plugins, together with a short description for each, can be found in the
     [`README`](http://git.verplant.org/?p=collectd.git;a=blob;hb=master;f=README)
     file included in the source code distribution.<br />
-    There's also the [Table of Plugins](/wiki/index.php/Table_of_Plugins) wiki page.
+    There's also the [Table of Plugins](https://github.com/collectd/collectd/wiki/Table-of-Plugins) wiki page.
 *   [Libraries / Dependencies](https://github.com/collectd/collectd/blob/main/README.md)
 
     A list of all supported libraries and which plugins make use of each library is documented in the
