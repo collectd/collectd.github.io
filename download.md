@@ -65,16 +65,6 @@ git clone git://github.com/collectd/collectd.git
 
 More information is available in [the development documentation](dev-info.md).
 
-### Daily snapshots {#snapshot}
-
-Sebastian Harl provides [daily snapshot tarballs](http://snapshots.tokkee.org/collectd/) of the
-development Git repository. Since they're automatically pulled from the repository they may be in any state
-possible, from including untested new code to being totally broken and not even build at all. Using these
-tarballs on a production system is highly discouraged. Using these tarballs to test new features and report bugs
-is very welcome, of course&nbsp;:)
-
-*   http://snapshots.tokkee.org/collectd/
-
 ## Debian / Ubuntu packages {#debian}
 
 Both, Debian and Ubuntu provide packages for collectd.
@@ -87,39 +77,6 @@ apt-get install collectd
 required by all of the plugins. The file
 `/usr/share/doc/collectd-core/README.Debian.plugins`
 lists which additional packages are required for each plugin.
-
-Our continuous integration environment also builds Debian and Ubuntu packages if you need more
-up-to-date versions. Add the following Apt source:
-
-```
-# File /etc/apt/sources.list.d/pkg.ci.collectd.org.list
-deb http://pkg.ci.collectd.org/deb ${distribution} ${component}
-
-# Example:
-# deb http://pkg.ci.collectd.org/deb trusty collectd-5.6
-```
-
-Where *distribution* is one of:
-
-*   jessie
-*   precise
-*   squeeze
-*   trusty
-*   wheezy
-*   xenial
-
-And *component* is one of:
-
-*   master
-*   collectd-5.6
-*   collectd-5.5
-
-To verify downloaded packages, you need to add our continous integration PGP key to Apt:
-
-```shell
-gpg --recv-keys 3994D24FB8543576
-gpg --export -a 3994D24FB8543576 | apt-key add -
-```
 
 ## Fedora {#fedora}
 
