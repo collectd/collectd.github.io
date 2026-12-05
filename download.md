@@ -12,8 +12,7 @@ these packages!
 The packages available are:
 
 *   [Source packages](#source)
-    *   [Git repository](#git_repository)
-    *   [Daily snapshots](#snapshot)
+*   [Git repository](#git_repository)
 *   [Debian packages](#debian)
 *   [Fedora](#fedora)
 *   [RPM packages](#rpm)
