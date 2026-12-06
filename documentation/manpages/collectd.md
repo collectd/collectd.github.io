@@ -127,7 +127,7 @@ detail. In particular those are [collectd-email(5)](./collectd-email.md), [colle
 [collectd-perl(5)](./collectd-perl.md),
 [collectd-snmp(5)](./collectd-snmp.md),
 [collectd-unixsock(5)](./collectd-unixsock.md),
-[types.db(5)]./(./types.db.md),
+[types.db(5)](./types.db.md),
 [http://collectd.org/](http://collectd.org/)
 
 # AUTHOR

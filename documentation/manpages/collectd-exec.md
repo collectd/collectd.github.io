@@ -77,7 +77,7 @@ format is as follows:
     as the tuple (plugin, plugin instance, type instance) uniquely identifies the
     plugin within collectd. _type_ identifies the type and number of values
     (i. e. data-set) passed to collectd. A large list of predefined
-    data-sets is available in the **types.db** file. See [types.db(5)]./(./types.db.md) for a
+    data-sets is available in the **types.db** file. See [types.db(5)](./types.db.md) for a
     description of the format of this file.
 
     The _OptionList_ is an optional list of _Options_, where each option is a
