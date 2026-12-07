@@ -18,6 +18,27 @@ on:
         type: string
 
 jobs:
+  collectd5:
+    if: ${{ startsWith(inputs.version, '5.') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.COLLECTD_BOT_TOKEN }}
+      - name: Update data file
+        run: |
+          cat >_data/collectd5.yml <<EOF
+          version: ${{ inputs.version }}
+          url: "${{ inputs.download_url }}"
+          sha256: ${{ inputs.sha256sum }}
+          EOF
+          git add _data/collectd5.yml
+      - name: Commit data file
+        run: |
+          git config --global user.name 'collectd bot'
+          git config --global user.email 'collectd-bot@users.noreply.github.com'
+          git commit -am "Bump collectd5 to ${{ inputs.version }}"
+          git push
   collectd6:
     if: ${{ startsWith(inputs.version, '6.') }}
     runs-on: ubuntu-latest
