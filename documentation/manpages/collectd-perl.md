@@ -287,11 +287,11 @@ exported by the ":plugin" export tag (see the section "EXPORTS" below).
     array-reference which points to an array of hashes. Each hash describes one
     data-set. For the exact layout see **Data-Set** above. Please note that
     there is a large number of predefined data-sets available in the **types.db**
-    file which are automatically registered with collectd - see [types.db(5)]./(./types.db.md) for
+    file which are automatically registered with collectd - see [types.db(5)](./types.db.md) for
     a description of the format of this file.
 
     **Note**: Using **plugin\_register** to register a data-set is deprecated. Add
-    the new type to a custom [types.db(5)]./(./types.db.md) file instead. This functionality might
+    the new type to a custom [types.db(5)](./types.db.md) file instead. This functionality might
     be removed in a future version of collectd.
 
     If the _type_ argument is any of the other types (**TYPE\_INIT**, **TYPE\_READ**,
@@ -622,7 +622,7 @@ dispatched by the perl plugin after upgrades.
 [collectd(1)](./collectd.md),
 [collectd.conf(5)](./collectd.conf.md),
 [collectd-exec(5)](./collectd-exec.md),
-[types.db(5)]./(./types.db.md),
+[types.db(5)](./types.db.md),
 [perl(1)](http://man.he.net/man1/perl),
 [threads(3perl)](http://man.he.net/man3perl/threads),
 [threads::shared(3perl)](http://man.he.net/man3perl/threads::shared),

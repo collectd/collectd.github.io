@@ -120,7 +120,7 @@ queried. The following options can be set:
     collectd's type that is to be used, e. g. "if\_octets" for interface
     traffic or "users" for a user count. The types are read from the **TypesDB**
     (see [collectd.conf(5)](./collectd.conf.md)), so you may want to check for which types are
-    defined. See [types.db(5)]./(./types.db.md) for a description of the format of this file.
+    defined. See [types.db(5)](./types.db.md) for a description of the format of this file.
 
 - **Table** _true&#124;false_
 

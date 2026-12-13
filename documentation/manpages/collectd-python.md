@@ -400,7 +400,7 @@ Data descriptors defined here:
     These are the actual values that get dispatched to collectd. It has to be a
     sequence (a tuple or list) of numbers. The size of the sequence and the type of
     its content depend on the type member your _types.db_ file. For more
-    information on this read the [types.db(5)]./(./types.db.md) manual page.
+    information on this read the [types.db(5)](./types.db.md) manual page.
 
     If the sequence does not have the correct size upon dispatch a _RuntimeError_
     exception will be raised. If the content of the sequence is not a number, a
@@ -650,7 +650,7 @@ but is not limited to filters.
 [collectd.conf(5)](./collectd.conf.md),
 [collectd-perl(5)](./collectd-perl.md),
 [collectd-exec(5)](./collectd-exec.md),
-[types.db(5)]./(./types.db.md),
+[types.db(5)](./types.db.md),
 [python(1)](http://man.he.net/man1/python),
 
 # AUTHOR

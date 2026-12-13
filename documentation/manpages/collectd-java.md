@@ -640,7 +640,7 @@ to retrieve. The following configuration options are available:
 [collectd(1)](./collectd.md),
 [collectd.conf(5)](./collectd.conf.md),
 [collectd-perl(5)](./collectd-perl.md),
-[types.db(5)]./(./types.db.md)
+[types.db(5)](./types.db.md)
 
 # AUTHOR
 
