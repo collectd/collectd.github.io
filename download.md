@@ -13,6 +13,7 @@ The packages available are:
 
 *   [Source packages](#source)
 *   [Git repository](#git_repository)
+*   [Docker images](#docker)
 *   [Debian packages](#debian)
 *   [Fedora](#fedora)
 *   [RPM packages](#rpm)
@@ -63,6 +64,30 @@ git clone git://github.com/collectd/collectd.git
 ```
 
 More information is available in [the development documentation](dev-info.md).
+
+## Docker images {#docker}
+
+Container images of each release are available on Docker Hub as
+[collectd/collectd](https://hub.docker.com/r/collectd/collectd/), for amd64 and
+arm64. There are two variants:
+
+*   `debian`<br>
+    Based on Debian, with every plugin that can be built there, a shell, and a
+    package manager. This is the default.
+*   `distroless`<br>
+    Only collectd, a selection of plugins, and the libraries they need.
+
+Pick an image by version and variant, for example
+`collectd/collectd:{{ site.data.collectd6.version }}-distroless`. Without a variant, you get
+the `debian` image. To run collectd with your own configuration:
+
+```shell
+docker run -v /path/to/collectd.conf:/etc/collectd.conf:ro collectd/collectd:{{ site.data.collectd6.version }}
+```
+
+How to monitor the host from a container, the plugins in each variant, and the
+health check are described in the
+[Docker README](https://github.com/collectd/collectd/tree/main/docker).
 
 ## Debian / Ubuntu packages {#debian}
 
