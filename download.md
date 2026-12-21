@@ -47,8 +47,8 @@ the `README` file to find out which libraries your are missing.
 After downloading the package you need to unpack, compile and install the sources:
 
 ```shell
-tar xf collectd-{{ site.current.version }}.tar.bz2
-cd collectd-{{ site.current.version }}
+tar xf collectd-{{ site.data.collectd6.version }}.tar.bz2
+cd collectd-{{ site.data.collectd6.version }}
 ./configure
 make all install
 ```
